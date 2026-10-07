@@ -1,0 +1,13 @@
+[
+  {
+    "id": "6ac682b3400ccc",
+    "name": "Test Customer",
+    "phone": "801-555-1234",
+    "email": "test@example.com",
+    "vehicle": "suv",
+    "location": "Ogden",
+    "message": "Light salt on mats",
+    "createdAt": "2026-10-07T17:34:43.701011+00:00",
+    "status": "new"
+  }
+]

@@ -1,0 +1,11 @@
+[
+  {
+    "id": "572a8f9e4c9f8975",
+    "name": "Test User",
+    "email": "test@novaton.test",
+    "phone": "8015559999",
+    "passwordHash": "55d19b544c2f5ad2465dd7900d9ec91381d4fa3592c3f91c5c41a6dbfe496e1d",
+    "salt": "6058f60973de18091c2a18f1733062de",
+    "createdAt": "2026-10-07T18:44:23.581063+00:00"
+  }
+]

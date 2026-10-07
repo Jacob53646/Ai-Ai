@@ -1,0 +1,1273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Novaton Services | Premium Interior Car Detailing | Brigham City & Ogden, UT</title>
+  <meta name="description" content="Novaton Services LLC provides professional mobile interior car detailing in Brigham City, Ogden, and surrounding Utah areas. Restore your vehicle's interior from road salt, dirt, and daily wear." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0a0b0f;
+      --bg-card: #12141a;
+      --bg-elevated: #181b24;
+      --text: #f0f2f5;
+      --text-muted: #9aa3b2;
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --accent-soft: rgba(59, 130, 246, 0.15);
+      --border: rgba(255, 255, 255, 0.08);
+      --success: #22c55e;
+      --radius: 16px;
+      --shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(10, 11, 15, 0.85);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      transition: background 0.3s;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1.4rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: white;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      background: var(--accent);
+      color: white !important;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .nav-cta:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 140px 0 100px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -20%;
+      right: -10%;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: #93c5fd;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge span {
+      width: 8px;
+      height: 8px;
+      background: var(--success);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.4; }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 3.6rem);
+      letter-spacing: -0.03em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, #60a5fa, #3b82f6);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      max-width: 480px;
+      margin-bottom: 32px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(59, 130, 246, 0.35);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: var(--bg-card);
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow);
+      position: relative;
+    }
+
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      padding: 1px;
+      background: linear-gradient(135deg, rgba(59, 130, 246, 0.4), transparent 60%);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .hero-card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 20px;
+      color: #93c5fd;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .price-row:last-of-type {
+      border-bottom: none;
+      margin-bottom: 20px;
+    }
+
+    .price-row .vehicle {
+      font-weight: 500;
+    }
+
+    .price-row .amount {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+
+    .hero-card .note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    /* Sections */
+    section {
+      padding: 90px 0;
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 56px;
+    }
+
+    .section-header .label {
+      display: inline-block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+    }
+
+    /* Services */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 28px;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(59, 130, 246, 0.35);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .service-card.featured {
+      border-color: rgba(59, 130, 246, 0.45);
+      background: linear-gradient(180deg, rgba(59, 130, 246, 0.08), var(--bg-card));
+      position: relative;
+    }
+
+    .service-card.featured .badge {
+      position: absolute;
+      top: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--accent);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .service-icon {
+      width: 48px;
+      height: 48px;
+      background: var(--accent-soft);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.4rem;
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 1.3rem;
+      margin-bottom: 8px;
+    }
+
+    .service-card .price {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .service-card .price-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .service-card ul {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+
+    .service-card li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      padding: 6px 0;
+    }
+
+    .service-card li::before {
+      content: '✓';
+      color: var(--success);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Why Us */
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .why-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      gap: 18px;
+    }
+
+    .why-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--accent-soft);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+      flex-shrink: 0;
+    }
+
+    .why-card h3 {
+      font-size: 1.1rem;
+      margin-bottom: 6px;
+    }
+
+    .why-card p {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    /* Add-ons */
+    .addons-table {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .addons-table table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .addons-table th,
+    .addons-table td {
+      padding: 16px 24px;
+      text-align: left;
+    }
+
+    .addons-table th {
+      background: var(--bg-elevated);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .addons-table tr:not(:last-child) td {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .addons-table td:last-child {
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      color: var(--accent);
+      text-align: right;
+    }
+
+    /* Process */
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      counter-reset: step;
+    }
+
+    .process-step {
+      text-align: center;
+      position: relative;
+    }
+
+    .process-step::before {
+      counter-increment: step;
+      content: counter(step);
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      background: var(--accent);
+      color: white;
+      font-family: 'Outfit', sans-serif;
+      font-weight: 800;
+      font-size: 1.2rem;
+      border-radius: 50%;
+      margin: 0 auto 18px;
+    }
+
+    .process-step h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+
+    .process-step p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    /* About */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .about-content h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      margin-bottom: 20px;
+    }
+
+    .about-content p {
+      color: var(--text-muted);
+      margin-bottom: 16px;
+      font-size: 1.05rem;
+    }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 28px;
+    }
+
+    .stat {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .stat .num {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .stat .label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .about-visual {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-visual::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.12), transparent 50%);
+      pointer-events: none;
+    }
+
+    .about-visual .big-icon {
+      font-size: 4rem;
+      margin-bottom: 16px;
+    }
+
+    .about-visual h3 {
+      font-size: 1.4rem;
+      margin-bottom: 8px;
+    }
+
+    .about-visual p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* Contact / CTA */
+    .cta-section {
+      background: linear-gradient(180deg, var(--bg) 0%, rgba(59, 130, 246, 0.08) 100%);
+    }
+
+    .cta-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 48px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      box-shadow: var(--shadow);
+    }
+
+    .cta-box h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    .cta-box > div:first-child p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .contact-info {
+      list-style: none;
+    }
+
+    .contact-info li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .contact-info strong {
+      color: var(--text);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 500;
+      margin-bottom: 6px;
+      color: var(--text-muted);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .form-group textarea {
+      resize: vertical;
+      min-height: 100px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 40px 0;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-inner p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 24px;
+    }
+
+    .footer-links a {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+
+    /* Mobile */
+    @media (max-width: 900px) {
+      .hero-grid,
+      .about-grid,
+      .cta-box {
+        grid-template-columns: 1fr;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-steps {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .why-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links.open {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 72px;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+        padding: 24px;
+        gap: 16px;
+      }
+
+      .hero {
+        padding: 120px 0 60px;
+      }
+
+      .cta-box {
+        padding: 32px 24px;
+      }
+
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .process-steps {
+        grid-template-columns: 1fr;
+      }
+
+      .about-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <div class="logo-mark">N</div>
+        Novaton
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#why">Why Us</a></li>
+        <li><a href="#process">How It Works</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact" class="nav-cta">Book Now</a></li>
+      </ul>
+      <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">
+          <span></span>
+          Now booking · Brigham City &amp; Ogden, UT
+        </div>
+        <h1>Premium <span>Interior</span> Car Detailing</h1>
+        <p>
+          Professional mobile interior detailing that removes road salt, dirt, and daily wear —
+          so your car feels brand new again. Serving Northern Utah.
+        </p>
+        <div class="hero-actions">
+          <a href="#contact" class="btn btn-primary">Get a Free Quote</a>
+          <a href="#services" class="btn btn-secondary">View Packages</a>
+        </div>
+      </div>
+      <div class="hero-card">
+        <h3>Interior Detail Packages</h3>
+        <div class="price-row">
+          <span class="vehicle">Sedan / Coupe</span>
+          <span class="amount">$125</span>
+        </div>
+        <div class="price-row">
+          <span class="vehicle">SUV / Truck</span>
+          <span class="amount">$150</span>
+        </div>
+        <div class="price-row">
+          <span class="vehicle">3-Row / Large Vehicle</span>
+          <span class="amount">$175</span>
+        </div>
+        <p class="note">Mobile service · We come to you · Winter salt protection specialty</p>
+        <a href="#contact" class="btn btn-primary" style="width:100%; margin-top:20px;">Book Your Detail</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <div class="section-header">
+        <div class="label">Services</div>
+        <h2>Interior Detailing Packages</h2>
+        <p>Focused, thorough interior resets designed for Utah winters and everyday driving.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon">🚗</div>
+          <h3>Sedan / Coupe</h3>
+          <div class="price">$125</div>
+          <div class="price-note">Most cars &amp; compact vehicles</div>
+          <ul>
+            <li>Full vacuum throughout</li>
+            <li>Dash, console &amp; door panels</li>
+            <li>Cupholders &amp; interior plastics</li>
+            <li>Seats &amp; carpets cleaned</li>
+            <li>Floor mats detailed</li>
+            <li>Interior glass</li>
+            <li>Light stain treatment</li>
+            <li>Final wipe-down</li>
+          </ul>
+          <a href="#contact" class="btn btn-secondary" style="width:100%;">Book This Package</a>
+        </div>
+        <div class="service-card featured">
+          <div class="badge">Popular</div>
+          <div class="service-icon">🚙</div>
+          <h3>SUV / Truck</h3>
+          <div class="price">$150</div>
+          <div class="price-note">Standard SUVs &amp; pickup trucks</div>
+          <ul>
+            <li>Full vacuum throughout</li>
+            <li>Dash, console &amp; door panels</li>
+            <li>Cupholders &amp; interior plastics</li>
+            <li>Seats &amp; carpets cleaned</li>
+            <li>Floor mats detailed</li>
+            <li>Interior glass</li>
+            <li>Light stain treatment</li>
+            <li>Final wipe-down</li>
+          </ul>
+          <a href="#contact" class="btn btn-primary" style="width:100%;">Book This Package</a>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">🚐</div>
+          <h3>3-Row / Large</h3>
+          <div class="price">$175</div>
+          <div class="price-note">3-row SUVs, vans &amp; large vehicles</div>
+          <ul>
+            <li>Full vacuum throughout</li>
+            <li>Dash, console &amp; door panels</li>
+            <li>Cupholders &amp; interior plastics</li>
+            <li>Seats &amp; carpets cleaned</li>
+            <li>Floor mats detailed</li>
+            <li>Interior glass</li>
+            <li>Light stain treatment</li>
+            <li>Final wipe-down</li>
+          </ul>
+          <a href="#contact" class="btn btn-secondary" style="width:100%;">Book This Package</a>
+        </div>
+      </div>
+
+      <!-- Add-ons -->
+      <div style="margin-top: 64px;">
+        <div class="section-header" style="margin-bottom: 32px;">
+          <div class="label">Extras</div>
+          <h2>Add-On Services</h2>
+          <p>Heavy conditions require extra time and care. We price them fairly so you only pay for what you need.</p>
+        </div>
+        <div class="addons-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Add-On</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Pet Hair Removal</td>
+                <td>+$30–60</td>
+              </tr>
+              <tr>
+                <td>Heavy Stain Treatment</td>
+                <td>+$20–40</td>
+              </tr>
+              <tr>
+                <td>Heavy Soil / Mud</td>
+                <td>+$25–50</td>
+              </tr>
+              <tr>
+                <td>Excessive Trash</td>
+                <td>+$20–40</td>
+              </tr>
+              <tr>
+                <td>Odor Treatment</td>
+                <td>+$30–50</td>
+              </tr>
+              <tr>
+                <td>Carpet / Seat Extraction</td>
+                <td>+$40–75</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us -->
+  <section id="why" style="background: var(--bg-elevated);">
+    <div class="container">
+      <div class="section-header">
+        <div class="label">Why Novaton</div>
+        <h2>Built for Utah Drivers</h2>
+        <p>We know what road salt, winter slush, and daily life do to your interior — and how to fix it.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-icon">❄️</div>
+          <div>
+            <h3>Winter Salt Specialists</h3>
+            <p>Utah winters leave salt and mud that permanently damage carpets and mats. We focus on extraction and protection so your interior survives the season.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">📍</div>
+          <div>
+            <h3>Mobile — We Come to You</h3>
+            <p>No need to drop off your car. We bring professional equipment to your home or workplace in the Brigham City and Ogden area.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">✨</div>
+          <div>
+            <h3>Thorough, Not Rushed</h3>
+            <p>Every job includes a photo-verification checklist so you can see the difference — cupholders, mats, dashboard, and more.</p>
+          </div>
+        </div>
+        <div class="why-card">
+          <div class="why-icon">🛡️</div>
+          <div>
+            <h3>Local &amp; Accountable</h3>
+            <p>Novaton Services LLC is a local Utah business. We’re building a reputation one clean interior at a time.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process -->
+  <section id="process">
+    <div class="container">
+      <div class="section-header">
+        <div class="label">Process</div>
+        <h2>How It Works</h2>
+        <p>Simple booking. Professional results.</p>
+      </div>
+      <div class="process-steps">
+        <div class="process-step">
+          <h3>Request a Quote</h3>
+          <p>Tell us your vehicle type and condition. We’ll confirm pricing and availability.</p>
+        </div>
+        <div class="process-step">
+          <h3>Schedule</h3>
+          <p>Pick a time that works for you — we come to your location.</p>
+        </div>
+        <div class="process-step">
+          <h3>We Detail</h3>
+          <p>Full interior reset with quality products and careful attention to every surface.</p>
+        </div>
+        <div class="process-step">
+          <h3>Enjoy</h3>
+          <p>Drive away in a clean, fresh interior. Photos provided so you can see the work.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about" style="background: var(--bg-elevated);">
+    <div class="container about-grid">
+      <div class="about-content">
+        <div class="label" style="color: var(--accent); font-size: 0.85rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px;">About</div>
+        <h2>Novaton Services LLC</h2>
+        <p>
+          Founded by Ethan I. Moultrie, Novaton is a Northern Utah mobile detailing company focused on delivering
+          elite-level interior resets. We’re starting with what matters most in Utah winters: protecting and restoring
+          the inside of your vehicle from salt, mud, and everyday mess.
+        </p>
+        <p>
+          Exterior services are coming later. Right now our energy is on becoming the most reliable, thorough
+          interior detailing team in the Brigham City–Ogden corridor.
+        </p>
+        <div class="about-stats">
+          <div class="stat">
+            <div class="num">$125+</div>
+            <div class="label">Starting Price</div>
+          </div>
+          <div class="stat">
+            <div class="num">Mobile</div>
+            <div class="label">We Come to You</div>
+          </div>
+          <div class="stat">
+            <div class="num">UT</div>
+            <div class="label">Local LLC</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-visual">
+        <div class="big-icon">🧼</div>
+        <h3>Interior Focus First</h3>
+        <p>We’re building the best interior detailing experience in the area before expanding. Quality over quantity.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="cta-section">
+    <div class="container">
+      <div class="cta-box">
+        <div>
+          <h2>Ready for a Cleaner Interior?</h2>
+          <p>Send a message and we’ll get back to you quickly with availability and a clear quote. No pressure, no hidden fees.</p>
+          <ul class="contact-info">
+            <li>
+              <span>📍</span>
+              <span><strong>Service Area:</strong> Brigham City, Ogden &amp; surrounding Northern Utah</span>
+            </li>
+            <li>
+              <span>🏢</span>
+              <span><strong>Business:</strong> Novaton Services LLC</span>
+            </li>
+            <li>
+              <span>👤</span>
+              <span><strong>Founder:</strong> Ethan I. Moultrie</span>
+            </li>
+            <li>
+              <span>❄️</span>
+              <span><strong>Specialty:</strong> Winter salt &amp; mud interior protection</span>
+            </li>
+          </ul>
+        </div>
+        <form id="quoteForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" required placeholder="Your name" autocomplete="name" />
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" required placeholder="(555) 123-4567" autocomplete="tel" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@email.com" autocomplete="email" />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="vehicle">Vehicle Type</label>
+              <select id="vehicle" name="vehicle" required>
+                <option value="">Select…</option>
+                <option value="sedan">Sedan / Coupe — $125</option>
+                <option value="suv">SUV / Truck — $150</option>
+                <option value="3row">3-Row / Large — $175</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="location">Preferred Location</label>
+              <input type="text" id="location" name="location" placeholder="City or address area" />
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="message">Notes (condition, add-ons, preferred times)</label>
+            <textarea id="message" name="message" placeholder="e.g. Pet hair, heavy salt, weekend preferred…"></textarea>
+          </div>
+          <button type="submit" id="submitBtn" class="btn btn-primary" style="width:100%;">Request Quote</button>
+          <p id="formStatus" style="margin-top:12px; font-size:0.9rem; display:none;"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>
+        <div class="logo" style="margin-bottom: 8px;">
+          <div class="logo-mark" style="width:28px;height:28px;font-size:0.9rem;">N</div>
+          Novaton Services LLC
+        </div>
+        <p>© 2026 Novaton Services LLC · Brigham City / Ogden, Utah</p>
+      </div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile menu
+    const toggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    toggle.addEventListener('click', () => {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => navLinks.classList.remove('open'));
+    });
+
+    // Quote form — works without running a local server
+    // Uses Web3Forms (free). Get your access key at https://web3forms.com
+    // (enter your email → they email you a key → paste it below)
+
+    const WEB3FORMS_ACCESS_KEY = "27f88bda-3506-43f1-b8c8-1b8018d2298b"; // ← paste your key here
+
+    const form = document.getElementById('quoteForm');
+    const statusEl = document.getElementById('formStatus');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (WEB3FORMS_ACCESS_KEY === "YOUR_ACCESS_KEY_HERE") {
+        statusEl.style.color = '#f87171';
+        statusEl.textContent = 'Form not set up yet. Add your free Web3Forms access key in the code (see instructions).';
+        statusEl.style.display = 'block';
+        return;
+      }
+
+      const vehicleLabels = {
+        sedan: 'Sedan / Coupe — $125',
+        suv: 'SUV / Truck — $150',
+        '3row': '3-Row / Large — $175'
+      };
+
+      const data = {
+        access_key: WEB3FORMS_ACCESS_KEY,
+        subject: 'New Novaton Quote Request',
+        from_name: 'Novaton Website',
+        name: form.name.value.trim(),
+        phone: form.phone.value.trim(),
+        email: form.email.value.trim() || 'not provided',
+        vehicle: vehicleLabels[form.vehicle.value] || form.vehicle.value,
+        location: form.location.value.trim() || 'not provided',
+        message: form.message.value.trim() || 'none',
+      };
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+      statusEl.style.display = 'none';
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(data),
+        });
+
+        const result = await res.json();
+
+        if (result.success) {
+          statusEl.style.color = 'var(--success)';
+          statusEl.textContent = 'Thanks! We’ll reach out shortly to confirm your quote and schedule.';
+          statusEl.style.display = 'block';
+          form.reset();
+        } else {
+          statusEl.style.color = '#f87171';
+          statusEl.textContent = result.message || 'Something went wrong. Please try again.';
+          statusEl.style.display = 'block';
+        }
+      } catch (err) {
+        statusEl.style.color = '#f87171';
+        statusEl.textContent = 'Could not send. Check your internet connection and try again.';
+        statusEl.style.display = 'block';
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Request Quote';
+      }
+    });
+  </script>
+</body>
+</html>
